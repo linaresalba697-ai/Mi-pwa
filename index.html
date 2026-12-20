@@ -56,7 +56,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 10px;
       }
 
       .brand {
@@ -89,14 +89,36 @@
         font-size: 0.76rem;
       }
 
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
       .pill-private {
-        font-size: 0.74rem;
+        font-size: 0.72rem;
         font-weight: 600;
         color: var(--primary-dark);
         background: var(--primary-soft);
-        padding: 5px 10px;
+        padding: 5px 9px;
         border-radius: 999px;
         white-space: nowrap;
+      }
+
+      .btn-guide {
+        border: 1px solid #bfe0da;
+        background: #ffffff;
+        color: var(--primary-dark);
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .btn-guide:active {
+        background: var(--surface-soft);
       }
 
       main {
@@ -460,6 +482,96 @@
       .toast.show {
         opacity: 1;
       }
+
+      /* Modal Guía Rápida */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(16, 42, 42, 0.48);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        display: none;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 12px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-sheet {
+        width: 100%;
+        max-width: 600px;
+        max-height: 84dvh;
+        overflow-y: auto;
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+        box-shadow: 0 20px 44px rgba(16, 42, 42, 0.22);
+        animation: slideUp 0.18s ease;
+      }
+
+      @keyframes slideUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .modal-head h2 {
+        margin: 0;
+        font-size: 1.08rem;
+      }
+
+      .modal-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .guide-item {
+        background: #f8fbfb;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+
+      .guide-item h3 {
+        margin: 0 0 4px;
+        font-size: 0.94rem;
+        color: var(--primary-dark);
+      }
+
+      .guide-item p {
+        margin: 0;
+        font-size: 0.84rem;
+        line-height: 1.45;
+        color: var(--text);
+      }
+
+      .guide-note {
+        font-size: 0.78rem;
+        color: var(--muted);
+        line-height: 1.4;
+        margin-top: 8px;
+      }
     </style>
   </head>
   <body>
@@ -472,7 +584,10 @@
             <small>Hidratos y energía · Triatlón</small>
           </div>
         </div>
-        <span class="pill-private">🔒 Solo local</span>
+        <div class="header-actions">
+          <button type="button" class="btn-guide" id="btnOpenGuide">? Guía</button>
+          <span class="pill-private">🔒 Solo local</span>
+        </div>
       </div>
     </header>
 
@@ -670,6 +785,44 @@
       </section>
     </main>
 
+    <!-- MODAL GUÍA RÁPIDA -->
+    <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h2 id="guideTitle">Guía rápida de TriFuel</h2>
+          <button type="button" class="modal-close" id="btnCloseGuide" aria-label="Cerrar guía">×</button>
+        </div>
+
+        <div class="guide-item">
+          <h3>🧮 1. Calculadora</h3>
+          <p>Elige disciplina, duración, intensidad, peso y calor. Obtendrás tus <strong>g/h</strong>, <strong>hidratos totales (g)</strong>, calorías, líquido y sodio. Pulsa <strong>Llevar a Mochila</strong> para preparar el avituallamiento o <strong>Guardar sesión</strong> para registrarla.</p>
+        </div>
+
+        <div class="guide-item">
+          <h3>🎒 2. Mochila (Avituallamiento)</h3>
+          <p>Suma unidades con <strong>+</strong> y <strong>−</strong> (geles, bidones, barritas o plátano) hasta completar el 100 % de tu objetivo. Abajo puedes crear tus propios productos con sus valores reales.</p>
+        </div>
+
+        <div class="guide-item">
+          <h3>📋 3. Historial</h3>
+          <p>Consulta tus entrenamientos guardados, filtra por deporte y toca <strong>Usar objetivo</strong> para cargar de nuevo los gramos de una sesión anterior en tu mochila.</p>
+        </div>
+
+        <div class="guide-item">
+          <h3>🔐 4. Datos y Privacidad</h3>
+          <p>Toda la información se guarda solo en tu dispositivo (sin cuentas ni nube). Usa <strong>Exportar JSON</strong> para guardar una copia de seguridad o pasar tus datos entre iPhone y iPad.</p>
+        </div>
+
+        <p class="guide-note">
+          Las cifras son orientativas para entrenamiento de resistencia. Prueba siempre tu pauta digestiva antes de competir.
+        </p>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnDoneGuide">Entendido</button>
+        </div>
+      </div>
+    </div>
+
     <nav class="tabbar" aria-label="Navegación principal">
       <div class="tabbar-inner">
         <button type="button" class="tab-btn active" data-tab="calc">
@@ -758,6 +911,16 @@
         showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
       }
 
+      // Modal Guía Rápida
+      const guideModal = document.getElementById("guideModal");
+      const closeGuide = () => guideModal.classList.remove("open");
+      document.getElementById("btnOpenGuide").addEventListener("click", () => guideModal.classList.add("open"));
+      document.getElementById("btnCloseGuide").addEventListener("click", closeGuide);
+      document.getElementById("btnDoneGuide").addEventListener("click", closeGuide);
+      guideModal.addEventListener("click", (e) => {
+        if (e.target === guideModal) closeGuide();
+      });
+
       // Navegación por pestañas
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -805,7 +968,6 @@
         const weight = Math.max(35, Number(weightEl.value) || 70);
         const heat = heatEl.value;
 
-        // Base de hidratos (g/h) según duración, disciplina e intensidad
         let baseRate = 0;
         if (mins <= 60) {
           baseRate = intensity === "alta" ? 30 : 0;
@@ -815,7 +977,6 @@
           baseRate = intensity === "suave" ? 55 : intensity === "moderada" ? 75 : 90;
         }
 
-        // Ajuste por tolerancia digestiva según disciplina
         if (sport === "carrera" && baseRate > 75) baseRate = 75;
         if (sport === "natacion" && baseRate > 50) baseRate = 50;
         if (sport === "bici" && mins > 150 && intensity === "alta") baseRate = 90;
@@ -825,7 +986,6 @@
         const totalCarbs = Math.round(baseRate * hours);
         const carbKcal = totalCarbs * 4;
 
-        // MET orientativos por deporte e intensidad
         const metTable = {
           bici: { suave: 6.8, moderada: 8.8, alta: 11.0 },
           carrera: { suave: 8.3, moderada: 10.5, alta: 12.8 },
@@ -836,7 +996,6 @@
         const kcalHour = Math.round(met * weight * 1.05);
         const totalKcal = Math.round(kcalHour * hours);
 
-        // Hidratación y sodio orientativos
         const fluidHour = heat === "fresco" ? 450 : heat === "templado" ? 600 : 800;
         const sodiumHour = heat === "fresco" ? 350 : heat === "templado" ? 500 : 750;
         const totalFluid = Math.round(fluidHour * hours);
