@@ -3,68 +3,1195 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#0d9488" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="manifest" href="./manifest.json" />
-    <title>Mi PWA</title>
+    <title>TriFuel · Hidratos y Energía</title>
     <style>
       :root {
-        color-scheme: dark;
-        --bg: #0f172a;
-        --card: #1e293b;
-        --text: #f8fafc;
-        --muted: #94a3b8;
-        --accent: #38bdf8;
+        color-scheme: light;
+        --bg: #f3f7f7;
+        --surface: #ffffff;
+        --surface-soft: #e6f4f1;
+        --border: #d8e5e3;
+        --text: #102a2a;
+        --muted: #527070;
+        --primary: #0d9488;
+        --primary-dark: #0f766e;
+        --primary-soft: rgba(13, 148, 136, 0.12);
+        --warn: #d97706;
+        --danger: #dc2626;
+        --shadow: 0 6px 20px rgba(16, 42, 42, 0.06);
       }
-      * { box-sizing: border-box; }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
       body {
         margin: 0;
-        min-height: 100dvh;
-        display: grid;
-        place-items: center;
-        padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
         background: var(--bg);
         color: var(--text);
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: calc(84px + env(safe-area-inset-bottom));
       }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(243, 247, 247, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 16px 12px;
+      }
+
+      .header-row {
+        max-width: 640px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #0d9488, #14b8a6);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 0.95rem;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 1.12rem;
+        letter-spacing: -0.01em;
+      }
+
+      .brand small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      .pill-private {
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--primary-dark);
+        background: var(--primary-soft);
+        padding: 5px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
       main {
-        width: 100%;
-        max-width: 420px;
-        background: var(--card);
-        border-radius: 20px;
-        padding: 24px;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 16px;
       }
-      h1 { margin: 0 0 8px; font-size: 1.5rem; }
-      p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
-      .status {
-        display: inline-flex;
+
+      .view {
+        display: none;
+        animation: fadeIn 0.16s ease;
+      }
+
+      .view.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+        margin-bottom: 14px;
+      }
+
+      .card h2 {
+        margin: 0 0 12px;
+        font-size: 1.02rem;
+      }
+
+      .card p.desc {
+        margin: -6px 0 14px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        line-height: 1.4;
+      }
+
+      .sport-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .sport-btn {
+        border: 1.5px solid var(--border);
+        background: #fff;
+        color: var(--text);
+        border-radius: 14px;
+        padding: 11px 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+
+      .sport-btn.active {
+        border-color: var(--primary);
+        background: var(--surface-soft);
+        color: var(--primary-dark);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .field {
+        margin-bottom: 12px;
+      }
+
+      label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 5px;
+      }
+
+      input, select, textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 12px;
+        border: 1.5px solid var(--border);
+        background: #fff;
+        color: var(--text);
+        font-size: 0.96rem;
+        font-family: inherit;
+      }
+
+      input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      .kpi {
+        background: var(--surface-soft);
+        border: 1px solid #cce7e2;
+        border-radius: 14px;
+        padding: 12px;
+      }
+
+      .kpi .k-label {
+        font-size: 0.76rem;
+        color: var(--primary-dark);
+        font-weight: 600;
+      }
+
+      .kpi .k-val {
+        font-size: 1.38rem;
+        font-weight: 800;
+        margin-top: 2px;
+        color: var(--text);
+      }
+
+      .kpi .k-sub {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .tip-box {
+        margin-top: 12px;
+        padding: 11px 12px;
+        border-radius: 12px;
+        background: #f8fbfb;
+        border-left: 4px solid var(--primary);
+        font-size: 0.85rem;
+        line-height: 1.42;
+        color: var(--text);
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+
+      button.btn {
+        border: none;
+        border-radius: 12px;
+        padding: 11px 14px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+        flex: 1;
+        min-width: 130px;
+      }
+
+      button.btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      button.btn-primary:active {
+        background: var(--primary-dark);
+      }
+
+      button.btn-soft {
+        background: var(--surface-soft);
+        color: var(--primary-dark);
+        border: 1px solid #bfe0da;
+      }
+
+      button.btn-danger {
+        background: #fee2e2;
+        color: var(--danger);
+      }
+
+      .progress-wrap {
+        margin: 10px 0 6px;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 12px;
+        background: #e2eceb;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--primary);
+        transition: width 0.2s ease;
+      }
+
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+
+      .item-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .item-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: #fcfdfd;
+      }
+
+      .item-info strong {
+        display: block;
+        font-size: 0.92rem;
+      }
+
+      .item-info span {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .qty-ctrl {
+        display: flex;
         align-items: center;
         gap: 8px;
-        font-size: 0.9rem;
-        padding: 6px 12px;
+      }
+
+      .qty-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #fff;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        cursor: pointer;
+      }
+
+      .qty-num {
+        min-width: 22px;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .badge-sport {
+        display: inline-block;
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 3px 8px;
         border-radius: 999px;
-        background: rgba(56, 189, 248, 0.14);
-        color: var(--accent);
+        background: var(--surface-soft);
+        color: var(--primary-dark);
+      }
+
+      .history-card {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 10px;
+        background: #fcfdfd;
+      }
+
+      .history-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+
+      .history-metrics {
+        font-size: 0.86rem;
+        color: var(--text);
+        line-height: 1.45;
+      }
+
+      .tabbar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      }
+
+      .tabbar-inner {
+        max-width: 640px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+      }
+
+      .tab-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        border-radius: 12px;
+        padding: 7px 4px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        cursor: pointer;
+      }
+
+      .tab-btn .ico {
+        font-size: 1.15rem;
+        line-height: 1;
+      }
+
+      .tab-btn.active {
+        color: var(--primary-dark);
+        background: var(--primary-soft);
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(82px + env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        background: #102a2a;
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 50;
+      }
+
+      .toast.show {
+        opacity: 1;
       }
     </style>
   </head>
   <body>
+    <header>
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-badge">TF</div>
+          <div>
+            <h1>TriFuel</h1>
+            <small>Hidratos y energía · Triatlón</small>
+          </div>
+        </div>
+        <span class="pill-private">🔒 Solo local</span>
+      </div>
+    </header>
+
     <main>
-      <h1>Mi PWA</h1>
-      <p>Plantilla base lista para probar caché sin conexión e instalación en iPhone.</p>
-      <div id="status" class="status">Comprobando conexión…</div>
+      <!-- VISTA 1: CALCULADORA -->
+      <section id="view-calc" class="view active">
+        <div class="card">
+          <h2>1. Configura tu entrenamiento</h2>
+          <div class="sport-grid" id="sportGrid">
+            <button type="button" class="sport-btn active" data-sport="bici">🚴 Ciclismo</button>
+            <button type="button" class="sport-btn" data-sport="carrera">🏃 Carrera a pie</button>
+            <button type="button" class="sport-btn" data-sport="natacion">🏊 Natación</button>
+            <button type="button" class="sport-btn" data-sport="combo">⚡ Tirada / Brick</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="durationMin">Duración (minutos)</label>
+              <input id="durationMin" type="number" min="15" max="720" step="5" value="90" />
+            </div>
+            <div class="field">
+              <label for="intensity">Intensidad</label>
+              <select id="intensity">
+                <option value="suave">Suave / Z1–Z2</option>
+                <option value="moderada" selected>Moderada / Tempo</option>
+                <option value="alta">Alta / Series o Ritmo Comp.</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="weightKg">Tu peso (kg, opcional)</label>
+              <input id="weightKg" type="number" min="35" max="150" step="0.5" value="70" />
+            </div>
+            <div class="field">
+              <label for="heatLevel">Temperatura / Sudoración</label>
+              <select id="heatLevel">
+                <option value="fresco">Fresco / Baja</option>
+                <option value="templado" selected>Templado / Media</option>
+                <option value="calor">Calor / Alta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label for="sessionNote">Nota de sesión (opcional)</label>
+            <input id="sessionNote" type="text" placeholder="Ej. Puerto largo + 20 min transición" />
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Objetivo estimado</h2>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="k-label">Hidratos / hora</div>
+              <div class="k-val" id="kpiCarbRate">60 g/h</div>
+              <div class="k-sub" id="kpiCarbRange">Rango: 50–70 g/h</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Hidratos totales</div>
+              <div class="k-val" id="kpiCarbTotal">90 g</div>
+              <div class="k-sub" id="kpiCarbKcal">~360 kcal de HC</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Gasto energético est.</div>
+              <div class="k-val" id="kpiEnergy">840 kcal</div>
+              <div class="k-sub" id="kpiEnergyHour">~560 kcal/h</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Líquido y sodio</div>
+              <div class="k-val" id="kpiFluid">900 ml</div>
+              <div class="k-sub" id="kpiSodium">~650 mg sodio</div>
+            </div>
+          </div>
+
+          <div class="tip-box" id="strategyTip"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-soft" id="btnSendToPack">🎒 Llevar a Mochila</button>
+            <button type="button" class="btn btn-primary" id="btnSaveSession">💾 Guardar sesión</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: MOCHILA / AVITUALLAMIENTO -->
+      <section id="view-pack" class="view">
+        <div class="card">
+          <h2>Plan de avituallamiento</h2>
+          <p class="desc">Suma tus geles, bidones o barritas para alcanzar el objetivo de la sesión.</p>
+
+          <div class="grid-2" style="align-items:end;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="packTarget">Objetivo de HC (g)</label>
+              <input id="packTarget" type="number" min="0" max="1000" step="5" value="90" />
+            </div>
+            <button type="button" class="btn btn-soft" id="btnResetPack" style="height:44px;">Limpiar cantidades</button>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-bar">
+              <div class="progress-fill" id="packProgress"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="packSummary">0 g de 90 g (0%)</span>
+              <span id="packExtra">0 kcal · 0 mg Na</span>
+            </div>
+          </div>
+
+          <div class="item-list" id="packList" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <h2>Añadir producto propio</h2>
+          <div class="field">
+            <label for="newFoodName">Nombre del producto</label>
+            <input id="newFoodName" type="text" placeholder="Ej. Gel 40g con cafeína" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="newFoodCarbs">Hidratos por ración (g)</label>
+              <input id="newFoodCarbs" type="number" min="0" max="200" step="1" placeholder="40" />
+            </div>
+            <div class="field">
+              <label for="newFoodKcal">Energía (kcal)</label>
+              <input id="newFoodKcal" type="number" min="0" max="1000" step="1" placeholder="160" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="newFoodSodium">Sodio (mg, opcional)</label>
+              <input id="newFoodSodium" type="number" min="0" max="3000" step="10" placeholder="200" />
+            </div>
+            <div class="field" style="display:flex;align-items:end;">
+              <button type="button" class="btn btn-primary" id="btnAddFood">+ Guardar producto</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 3: HISTORIAL -->
+      <section id="view-history" class="view">
+        <div class="card">
+          <h2>Historial de sesiones</h2>
+          <p class="desc">Tus cálculos guardados en este dispositivo. Puedes cargar uno en la mochila o eliminarlo.</p>
+          <div class="field">
+            <label for="historyFilter">Filtrar por disciplina</label>
+            <select id="historyFilter">
+              <option value="todas">Todas las disciplinas</option>
+              <option value="bici">Ciclismo</option>
+              <option value="carrera">Carrera a pie</option>
+              <option value="natacion">Natación</option>
+              <option value="combo">Tirada / Brick</option>
+            </select>
+          </div>
+          <div id="historyList"></div>
+        </div>
+      </section>
+
+      <!-- VISTA 4: DATOS Y BACKUP -->
+      <section id="view-data" class="view">
+        <div class="card">
+          <h2>Privacidad local</h2>
+          <p class="desc">
+            Todos tus cálculos, productos de mochila e historial se guardan únicamente en el almacenamiento interno de Safari en tu iPhone/iPad (<code>localStorage</code>). Ningún dato sale de tu dispositivo.
+          </p>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="k-label">Sesiones guardadas</div>
+              <div class="k-val" id="statSessions">0</div>
+              <div class="k-sub">En este navegador</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Productos propios</div>
+              <div class="k-val" id="statFoods">0</div>
+              <div class="k-sub">Catálogo personal</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Exportar e importar copia</h2>
+          <p class="desc">
+            Descarga un archivo JSON para guardar tu copia de seguridad o pasar tus datos entre iPhone y iPad.
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnExport">⬇️ Exportar JSON</button>
+            <button type="button" class="btn btn-soft" id="btnImportTrigger">⬆️ Importar JSON</button>
+            <input id="importFile" type="file" accept=".json,application/json" style="display:none;" />
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-danger" id="btnClearAll">Borrar todos mis datos</button>
+          </div>
+        </div>
+      </section>
     </main>
 
+    <nav class="tabbar" aria-label="Navegación principal">
+      <div class="tabbar-inner">
+        <button type="button" class="tab-btn active" data-tab="calc">
+          <span class="ico">🧮</span>
+          <span>Calculadora</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="pack">
+          <span class="ico">🎒</span>
+          <span>Mochila</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="history">
+          <span class="ico">📋</span>
+          <span>Historial</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="data">
+          <span class="ico">🔐</span>
+          <span>Datos</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="toast" class="toast"></div>
+
     <script>
-      const statusEl = document.getElementById("status");
-      const updateStatus = () => {
-        statusEl.textContent = navigator.onLine ? "En línea" : "Sin conexión (caché activo)";
+      const STORAGE_KEY = "trifuel_data_v1";
+
+      const DEFAULT_FOODS = [
+        { id: "gel-30", name: "Gel estándar (30 g)", carbs: 30, kcal: 120, sodium: 100, custom: false },
+        { id: "gel-40", name: "Gel alto HC (40 g)", carbs: 40, kcal: 160, sodium: 200, custom: false },
+        { id: "iso-500", name: "Bidón isotónico 500 ml", carbs: 35, kcal: 140, sodium: 350, custom: false },
+        { id: "barrita", name: "Barrita energética", carbs: 32, kcal: 155, sodium: 120, custom: false },
+        { id: "gominolas", name: "Paquete gominolas (4 uds)", carbs: 24, kcal: 96, sodium: 80, custom: false },
+        { id: "platano", name: "Plátano mediano", carbs: 25, kcal: 105, sodium: 1, custom: false }
+      ];
+
+      const SPORT_LABELS = {
+        bici: "🚴 Ciclismo",
+        carrera: "🏃 Carrera a pie",
+        natacion: "🏊 Natación",
+        combo: "⚡ Tirada / Brick"
       };
-      window.addEventListener("online", updateStatus);
-      window.addEventListener("offline", updateStatus);
-      updateStatus();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return {
+              settings: { sport: "bici", durationMin: 90, intensity: "moderada", weightKg: 70, heatLevel: "templado" },
+              foods: [...DEFAULT_FOODS],
+              packQuantities: {},
+              packTarget: 90,
+              history: []
+            };
+          }
+          const parsed = JSON.parse(raw);
+          return {
+            settings: parsed.settings || { sport: "bici", durationMin: 90, intensity: "moderada", weightKg: 70, heatLevel: "templado" },
+            foods: Array.isArray(parsed.foods) && parsed.foods.length ? parsed.foods : [...DEFAULT_FOODS],
+            packQuantities: parsed.packQuantities || {},
+            packTarget: typeof parsed.packTarget === "number" ? parsed.packTarget : 90,
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        } catch {
+          return {
+            settings: { sport: "bici", durationMin: 90, intensity: "moderada", weightKg: 70, heatLevel: "templado" },
+            foods: [...DEFAULT_FOODS],
+            packQuantities: {},
+            packTarget: 90,
+            history: []
+          };
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateDataStats();
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      // Navegación por pestañas
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${tab}`));
+          if (tab === "history") renderHistory();
+          if (tab === "pack") renderPack();
+          if (tab === "data") updateDataStats();
+        });
+      });
+
+      // Selección de deporte
+      document.querySelectorAll(".sport-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.settings.sport = btn.dataset.sport;
+          document.querySelectorAll(".sport-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          recalculate();
+          saveState();
+        });
+      });
+
+      const durationEl = document.getElementById("durationMin");
+      const intensityEl = document.getElementById("intensity");
+      const weightEl = document.getElementById("weightKg");
+      const heatEl = document.getElementById("heatLevel");
+      const noteEl = document.getElementById("sessionNote");
+
+      function hydrateInputs() {
+        document.querySelectorAll(".sport-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.sport === state.settings.sport);
+        });
+        durationEl.value = state.settings.durationMin;
+        intensityEl.value = state.settings.intensity;
+        weightEl.value = state.settings.weightKg;
+        heatEl.value = state.settings.heatLevel;
+        document.getElementById("packTarget").value = state.packTarget;
+      }
+
+      function computeNutrition() {
+        const sport = state.settings.sport;
+        const mins = Math.max(15, Number(durationEl.value) || 60);
+        const hours = mins / 60;
+        const intensity = intensityEl.value;
+        const weight = Math.max(35, Number(weightEl.value) || 70);
+        const heat = heatEl.value;
+
+        // Base de hidratos (g/h) según duración, disciplina e intensidad
+        let baseRate = 0;
+        if (mins <= 60) {
+          baseRate = intensity === "alta" ? 30 : 0;
+        } else if (mins <= 150) {
+          baseRate = intensity === "suave" ? 40 : intensity === "moderada" ? 60 : 75;
+        } else {
+          baseRate = intensity === "suave" ? 55 : intensity === "moderada" ? 75 : 90;
+        }
+
+        // Ajuste por tolerancia digestiva según disciplina
+        if (sport === "carrera" && baseRate > 75) baseRate = 75;
+        if (sport === "natacion" && baseRate > 50) baseRate = 50;
+        if (sport === "bici" && mins > 150 && intensity === "alta") baseRate = 90;
+
+        const minRange = Math.max(0, baseRate - 10);
+        const maxRange = baseRate === 0 ? 20 : baseRate + 10;
+        const totalCarbs = Math.round(baseRate * hours);
+        const carbKcal = totalCarbs * 4;
+
+        // MET orientativos por deporte e intensidad
+        const metTable = {
+          bici: { suave: 6.8, moderada: 8.8, alta: 11.0 },
+          carrera: { suave: 8.3, moderada: 10.5, alta: 12.8 },
+          natacion: { suave: 6.0, moderada: 8.3, alta: 10.0 },
+          combo: { suave: 7.5, moderada: 9.5, alta: 11.5 }
+        };
+        const met = metTable[sport][intensity];
+        const kcalHour = Math.round(met * weight * 1.05);
+        const totalKcal = Math.round(kcalHour * hours);
+
+        // Hidratación y sodio orientativos
+        const fluidHour = heat === "fresco" ? 450 : heat === "templado" ? 600 : 800;
+        const sodiumHour = heat === "fresco" ? 350 : heat === "templado" ? 500 : 750;
+        const totalFluid = Math.round(fluidHour * hours);
+        const totalSodium = Math.round(sodiumHour * hours);
+
+        let tip = "";
+        if (baseRate === 0) {
+          tip = "Sesión corta (≤ 60 min): con tus depósitos previos suele bastar agua. Si es intensa en ayunas, toma 20–30 g de HC rápidos antes de salir.";
+        } else if (sport === "natacion") {
+          tip = "En natación prioriza bidón con carbohidratos y electrolitos en el borde de la piscina (tomas cada 15–20 min) para evitar pesadez.";
+        } else if (sport === "carrera") {
+          tip = "En carrera a pie el impacto gástrico es mayor: reparte tomas pequeñas cada 20–25 min y entrena previamente el ritmo de ingesta.";
+        } else if (baseRate >= 80) {
+          tip = "Ingesta alta (≥ 80 g/h): combina fuentes glucosa + fructosa (ratio 2:1 o 1:0,8) y acompáñalo con suficiente agua.";
+        } else {
+          tip = "Reparte la toma cada 20–30 minutos desde los primeros 25–30 min de sesión para mantener estable la glucemia.";
+        }
+
+        return {
+          sport,
+          mins,
+          intensity,
+          weight,
+          heat,
+          baseRate,
+          minRange,
+          maxRange,
+          totalCarbs,
+          carbKcal,
+          kcalHour,
+          totalKcal,
+          totalFluid,
+          totalSodium,
+          tip
+        };
+      }
+
+      function recalculate() {
+        state.settings.durationMin = Number(durationEl.value) || 90;
+        state.settings.intensity = intensityEl.value;
+        state.settings.weightKg = Number(weightEl.value) || 70;
+        state.settings.heatLevel = heatEl.value;
+
+        const r = computeNutrition();
+        document.getElementById("kpiCarbRate").textContent = `${r.baseRate} g/h`;
+        document.getElementById("kpiCarbRange").textContent = `Rango: ${r.minRange}–${r.maxRange} g/h`;
+        document.getElementById("kpiCarbTotal").textContent = `${r.totalCarbs} g`;
+        document.getElementById("kpiCarbKcal").textContent = `~${r.carbKcal} kcal de HC`;
+        document.getElementById("kpiEnergy").textContent = `${r.totalKcal} kcal`;
+        document.getElementById("kpiEnergyHour").textContent = `~${r.kcalHour} kcal/h`;
+        document.getElementById("kpiFluid").textContent = `${r.totalFluid} ml`;
+        document.getElementById("kpiSodium").textContent = `~${r.totalSodium} mg sodio`;
+        document.getElementById("strategyTip").textContent = r.tip;
+      }
+
+      [durationEl, intensityEl, weightEl, heatEl].forEach((el) => {
+        el.addEventListener("input", () => {
+          recalculate();
+          saveState();
+        });
+      });
+
+      document.getElementById("btnSendToPack").addEventListener("click", () => {
+        const r = computeNutrition();
+        state.packTarget = r.totalCarbs;
+        document.getElementById("packTarget").value = r.totalCarbs;
+        saveState();
+        renderPack();
+        document.querySelector('.tab-btn[data-tab="pack"]').click();
+        showToast(`Objetivo de ${r.totalCarbs} g enviado a Mochila`);
+      });
+
+      document.getElementById("btnSaveSession").addEventListener("click", () => {
+        const r = computeNutrition();
+        const entry = {
+          id: Date.now().toString(),
+          date: new Date().toLocaleDateString("es-ES", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+          sport: r.sport,
+          mins: r.mins,
+          intensity: r.intensity,
+          baseRate: r.baseRate,
+          totalCarbs: r.totalCarbs,
+          totalKcal: r.totalKcal,
+          totalFluid: r.totalFluid,
+          totalSodium: r.totalSodium,
+          note: noteEl.value.trim()
+        };
+        state.history.unshift(entry);
+        noteEl.value = "";
+        saveState();
+        showToast("Sesión guardada en tu historial");
+      });
+
+      // Mochila / Avituallamiento
+      const packTargetEl = document.getElementById("packTarget");
+      packTargetEl.addEventListener("input", () => {
+        state.packTarget = Math.max(0, Number(packTargetEl.value) || 0);
+        saveState();
+        updatePackSummary();
+      });
+
+      document.getElementById("btnResetPack").addEventListener("click", () => {
+        state.packQuantities = {};
+        saveState();
+        renderPack();
+        showToast("Cantidades puestas a cero");
+      });
+
+      function updatePackSummary() {
+        let carbs = 0;
+        let kcal = 0;
+        let sodium = 0;
+        state.foods.forEach((food) => {
+          const q = state.packQuantities[food.id] || 0;
+          carbs += food.carbs * q;
+          kcal += food.kcal * q;
+          sodium += (food.sodium || 0) * q;
+        });
+
+        const target = Math.max(0, Number(packTargetEl.value) || 0);
+        const pct = target > 0 ? Math.round((carbs / target) * 100) : 0;
+        document.getElementById("packProgress").style.width = `${Math.min(100, pct)}%`;
+        document.getElementById("packSummary").textContent = `${carbs} g de ${target} g (${pct}%)`;
+        document.getElementById("packExtra").textContent = `${kcal} kcal · ${sodium} mg Na`;
+      }
+
+      function renderPack() {
+        const list = document.getElementById("packList");
+        list.innerHTML = "";
+        state.foods.forEach((food) => {
+          const qty = state.packQuantities[food.id] || 0;
+          const row = document.createElement("div");
+          row.className = "item-row";
+          row.innerHTML = `
+            <div class="item-info">
+              <strong>${escapeHtml(food.name)}</strong>
+              <span>${food.carbs} g HC · ${food.kcal} kcal · ${food.sodium || 0} mg Na</span>
+            </div>
+            <div class="qty-ctrl">
+              ${food.custom ? `<button type="button" class="qty-btn" data-del="${food.id}" title="Borrar producto" style="color:#dc2626;">×</button>` : ""}
+              <button type="button" class="qty-btn" data-dec="${food.id}">−</button>
+              <span class="qty-num">${qty}</span>
+              <button type="button" class="qty-btn" data-inc="${food.id}">+</button>
+            </div>
+          `;
+          list.appendChild(row);
+        });
+
+        list.querySelectorAll("[data-inc]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.inc;
+            state.packQuantities[id] = (state.packQuantities[id] || 0) + 1;
+            saveState();
+            renderPack();
+          });
+        });
+
+        list.querySelectorAll("[data-dec]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.dec;
+            const next = Math.max(0, (state.packQuantities[id] || 0) - 1);
+            if (next === 0) delete state.packQuantities[id];
+            else state.packQuantities[id] = next;
+            saveState();
+            renderPack();
+          });
+        });
+
+        list.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.del;
+            state.foods = state.foods.filter((f) => f.id !== id);
+            delete state.packQuantities[id];
+            saveState();
+            renderPack();
+            showToast("Producto eliminado");
+          });
+        });
+
+        updatePackSummary();
+      }
+
+      document.getElementById("btnAddFood").addEventListener("click", () => {
+        const name = document.getElementById("newFoodName").value.trim();
+        const carbs = Number(document.getElementById("newFoodCarbs").value);
+        const kcal = Number(document.getElementById("newFoodKcal").value) || Math.round((carbs || 0) * 4);
+        const sodium = Number(document.getElementById("newFoodSodium").value) || 0;
+
+        if (!name || isNaN(carbs) || carbs < 0) {
+          showToast("Indica nombre y gramos de hidratos");
+          return;
+        }
+
+        state.foods.push({
+          id: "food-" + Date.now(),
+          name,
+          carbs: Math.round(carbs),
+          kcal: Math.round(kcal),
+          sodium: Math.round(sodium),
+          custom: true
+        });
+
+        document.getElementById("newFoodName").value = "";
+        document.getElementById("newFoodCarbs").value = "";
+        document.getElementById("newFoodKcal").value = "";
+        document.getElementById("newFoodSodium").value = "";
+
+        saveState();
+        renderPack();
+        showToast("Producto añadido a tu mochila");
+      });
+
+      // Historial
+      const historyFilterEl = document.getElementById("historyFilter");
+      historyFilterEl.addEventListener("change", renderHistory);
+
+      function renderHistory() {
+        const container = document.getElementById("historyList");
+        const filter = historyFilterEl.value;
+        const items = state.history.filter((h) => filter === "todas" || h.sport === filter);
+
+        if (!items.length) {
+          container.innerHTML = `<p class="desc" style="margin-top:8px;">No hay sesiones guardadas todavía en esta vista.</p>`;
+          return;
+        }
+
+        container.innerHTML = "";
+        items.forEach((h) => {
+          const card = document.createElement("div");
+          card.className = "history-card";
+          card.innerHTML = `
+            <div class="history-top">
+              <span class="badge-sport">${SPORT_LABELS[h.sport] || h.sport} · ${h.mins} min</span>
+              <small style="color:var(--muted);">${escapeHtml(h.date)}</small>
+            </div>
+            <div class="history-metrics">
+              <strong>${h.totalCarbs} g HC</strong> (${h.baseRate} g/h) · <strong>${h.totalKcal} kcal</strong> · ${h.totalFluid} ml · ${h.totalSodium} mg Na
+              ${h.note ? `<div style="color:var(--muted);margin-top:4px;">📝 ${escapeHtml(h.note)}</div>` : ""}
+            </div>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn btn-soft" data-use="${h.id}">🎒 Usar objetivo</button>
+              <button type="button" class="btn btn-danger" data-remove="${h.id}">Eliminar</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        container.querySelectorAll("[data-use]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = state.history.find((x) => x.id === btn.dataset.use);
+            if (!item) return;
+            state.packTarget = item.totalCarbs;
+            document.getElementById("packTarget").value = item.totalCarbs;
+            saveState();
+            renderPack();
+            document.querySelector('.tab-btn[data-tab="pack"]').click();
+            showToast(`Objetivo de ${item.totalCarbs} g cargado`);
+          });
+        });
+
+        container.querySelectorAll("[data-remove]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.history = state.history.filter((x) => x.id !== btn.dataset.remove);
+            saveState();
+            renderHistory();
+            showToast("Sesión eliminada");
+          });
+        });
+      }
+
+      // Datos, exportar e importar
+      function updateDataStats() {
+        document.getElementById("statSessions").textContent = state.history.length;
+        document.getElementById("statFoods").textContent = state.foods.filter((f) => f.custom).length;
+      }
+
+      document.getElementById("btnExport").addEventListener("click", () => {
+        const payload = {
+          app: "TriFuel",
+          exportedAt: new Date().toISOString(),
+          data: state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `trifuel-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Copia JSON descargada");
+      });
+
+      const importInput = document.getElementById("importFile");
+      document.getElementById("btnImportTrigger").addEventListener("click", () => importInput.click());
+
+      importInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const incoming = parsed.data ? parsed.data : parsed;
+            if (!incoming || !incoming.settings || !Array.isArray(incoming.foods)) {
+              throw new Error("Formato inválido");
+            }
+            state = {
+              settings: incoming.settings,
+              foods: incoming.foods,
+              packQuantities: incoming.packQuantities || {},
+              packTarget: typeof incoming.packTarget === "number" ? incoming.packTarget : 90,
+              history: Array.isArray(incoming.history) ? incoming.history : []
+            };
+            saveState();
+            hydrateInputs();
+            recalculate();
+            renderPack();
+            renderHistory();
+            showToast("Copia restaurada correctamente");
+          } catch {
+            showToast("El archivo JSON no es válido");
+          } finally {
+            importInput.value = "";
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btnClearAll").addEventListener("click", () => {
+        if (!confirm("¿Seguro que quieres borrar tu historial y productos propios?")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        state = loadState();
+        saveState();
+        hydrateInputs();
+        recalculate();
+        renderPack();
+        renderHistory();
+        showToast("Datos reiniciados");
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Inicialización
+      hydrateInputs();
+      recalculate();
+      renderPack();
+      updateDataStats();
 
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
