@@ -1,11 +1,11 @@
 {
-  "name": "Mi PWA",
-  "short_name": "MiPWA",
-  "description": "Plantilla mínima de Progressive Web App para iPhone y escritorio.",
+  "name": "TriFuel · Hidratos y Energía",
+  "short_name": "TriFuel",
+  "description": "Calculadora personal de hidratos de carbono, energía y avituallamiento para triatlón.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#f4f7f7",
+  "theme_color": "#0d9488",
   "icons": []
 }
